@@ -1,0 +1,148 @@
+.home-page {
+  padding-bottom: 4rem;
+  overflow: hidden;
+}
+
+.hero-skeleton {
+  width: 100%;
+  height: 70vh;
+  background-color: var(--surface);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-skeleton::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.04),
+    transparent
+  );
+  animation: shimmer 1.5s infinite;
+}
+
+.hero-section {
+  width: 100%;
+  height: 70vh;
+  background-size: cover;
+  background-position: center top;
+  position: relative;
+  margin-top: -80px; /* Pull up behind navbar if navbar is transparent */
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    to top,
+    var(--background) 0%,
+    rgba(11, 14, 20, 0.4) 50%,
+    rgba(11, 14, 20, 0.8) 100%
+  );
+  display: flex;
+  align-items: center;
+  padding: 80px 4rem 0 4rem; /* Added 80px top padding to push content down below navbar */
+}
+
+.hero-content {
+  max-width: 600px;
+  /* Reduced top margin since we added padding to overlay */
+  margin-top: 1rem;
+}
+
+.hero-title {
+  font-size: 3.5rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.hero-overview {
+  font-size: 1.1rem;
+  color: var(--text-main);
+  margin-bottom: 2rem;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+}
+
+.btn-play {
+  background-color: var(--primary);
+  color: #fff;
+  padding: 0.8rem 2rem;
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+  border: none;
+  cursor: pointer;
+}
+
+.btn-play:hover {
+  background-color: var(--primary-hover);
+  transform: scale(1.05);
+}
+
+.home-content {
+  margin-top: -2rem;
+  position: relative;
+  z-index: 10;
+}
+
+@media (max-width: 768px) {
+  .hero-overlay {
+    padding: 80px 2rem 0 2rem;
+  }
+  .hero-title {
+    font-size: 2.2rem;
+  }
+  .hero-overview {
+    font-size: 0.95rem;
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+    margin-bottom: 1.5rem;
+  }
+  .hero-actions {
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+  .btn-play {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-title {
+    font-size: 1.8rem;
+  }
+  .hero-content {
+    margin-top: 2rem;
+  }
+  .hero-overview {
+    font-size: 0.95rem;
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+    margin-bottom: 1.5rem;
+  }
+}
